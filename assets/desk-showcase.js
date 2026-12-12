@@ -57,13 +57,23 @@ if (tour) {
 
   async function choose(link) {
     const version = ++request;
+    const changing = link !== selected;
+    const captionRow = tour.querySelector(".tour-caption");
     status.textContent = "";
     panel.setAttribute("aria-busy", "true");
+    if (changing) {
+      panel.classList.add("is-switching");
+      captionRow?.classList.add("is-switching");
+    }
     const next = new Image();
     next.src = targetFor(link);
     try {
       await next.decode();
       if (version !== request) return;
+      for (const el of [phone, darkPhone, darkImage, image]) {
+        el.removeAttribute("width");
+        el.removeAttribute("height");
+      }
       phone.srcset = link.dataset.mobile || link.href;
       darkPhone.srcset = link.dataset.mobileDark || link.dataset.dark;
       darkImage.srcset = link.dataset.dark;
@@ -89,7 +99,13 @@ if (tour) {
         status.append(direct, ".");
       }
     } finally {
-      if (version === request) panel.removeAttribute("aria-busy");
+      if (version === request) {
+        panel.removeAttribute("aria-busy");
+        requestAnimationFrame(() => {
+          panel.classList.remove("is-switching");
+          captionRow?.classList.remove("is-switching");
+        });
+      }
     }
   }
 }
@@ -149,8 +165,38 @@ async function loadScreenshot() {
   }
 }
 
-function closeScreenshot() {
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) return false;
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
+}
+
+async function closeScreenshot() {
+  if (!viewer.open || viewer.hasAttribute("data-closing")) return;
   ++loadVersion;
+  if (!supportsTopLayerExit()) {
+    viewer.setAttribute("data-closing", "");
+    const animations = viewer.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map(a => a.finished)),
+        new Promise(r => setTimeout(r, 300)),
+      ]);
+    }
+    if (!viewer.hasAttribute("data-closing")) return;
+    viewer.removeAttribute("data-closing");
+  }
   document.documentElement.style.overflow = previousOverflow;
   viewer.close();
 }

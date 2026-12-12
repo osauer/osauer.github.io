@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Canary Desk product sheet, 8 October 2026</title>
+<title>Canary Desk product sheet, 12 December 2026</title>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(../assets/fonts/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-style:normal}
 @font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-latin.woff2) format("woff2");font-weight:400;font-style:normal}
@@ -137,22 +137,22 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
 <section class="page front">
   <header class="mast">
     <div class="brand"><img src="../assets/canary-icon.png" alt="">Canary Desk</div>
-    <p class="kicker">Product sheet · 8 October 2026</p>
+    <p class="kicker">Product sheet · 12 December 2026</p>
   </header>
 
-  <h1>Portfolio analysis and risk review, with an AI analyst.</h1>
-  <p class="lead">A private workspace for your portfolio, the market and the decisions ahead. Canary runs your risk rules; Desk adds the briefs and the AI analyst. Broker statements explain the currency effect and your lending income, and the cash-sweep planner reserves liquidity first. Desk now watches the stocks you choose. Every order keeps its own authority checks.</p>
+  <h1>Portfolio analysis, risk budget and daily review, with an AI analyst.</h1>
+  <p class="lead">A private Mac workspace for your portfolio, the market and the decisions ahead. Canary measures the whole book against your risk mandate and runs your rulebook every minute; Desk adds the pre-open day plan, written briefs and a read-only AI analyst on OpenAI or Claude. Every order keeps its own authority checks.</p>
 
-  <!-- Resolved 2026-09-30 from the Canary source: every Rulebook limit is owner-set (canary rules policy set KEY=VALUE); the levels printed are the compiled defaults. The budget governor (ranked sell plan) and the cash sweep ship disabled. -->
+  <!-- Resolved from the Canary source: every limit is owner-set; the levels printed are the compiled defaults. The cash sweep ships disabled and automatic rules ship disarmed. -->
   <div class="rules">
-    <div class="rulehead"><h2>What the rules watch</h2><p class="defaults">Canary&rsquo;s defaults, October 2026. You set every level.</p></div>
+    <div class="rulehead"><h2>What the rules watch</h2><p class="defaults">Canary&rsquo;s defaults, December 2026. You set every level.</p></div>
     <ul class="rulegrid">
-      <li><b>Market regime.</b> Canary&rsquo;s sensors read volatility, credit, funding, currency, dealer gamma and breadth. As they signal stress, your limits tighten.</li>
-      <li><b>Stops and exits.</b> Trailing stops, loss exits and profit trails, with one order per contract however many rules ask.</li>
-      <li><b>Margin and exposure.</b> Excess liquidity is flagged below 30&nbsp;% of NLV and again below 15&nbsp;%, and new buys draw a warning. Net exposure bands narrow in stress.</li>
-      <li><b>Option premium budget.</b> Long premium at risk, hedges excluded, is watched at 25&nbsp;% of NLV, 15&nbsp;% in stress. Above it the book is sell-only; new buys draw a warning, not a block.</li>
-      <li><b>Cash sweep.</b> Plans same-currency government bills after commitments and liquidity reserves, and weighs spread, fees and forgone interest. Off by default; commissioning needs calibrated policy and current settlement evidence.</li>
-      <li><b>Ranked sell plan.</b> At 35&nbsp;% of NLV, Canary ranks what to sell by what each sale fixes and drafts the sales. Off by default.</li>
+      <li><b>Mandate risk budget.</b> Measures the whole book by historical simulation against your maximum-loss limit and volatility target, split across your sleeve and any running strategy sleeve.</li>
+      <li><b>Market regime.</b> Canary&rsquo;s sensors read volatility, credit, funding, currency, dealer gamma and breadth. Four stress witnesses gate warnings; limits tighten in stress.</li>
+      <li><b>Stops and exits.</b> Trailing stops, loss exits and profit trails, keeping shares that cover sold calls out of reductions.</li>
+      <li><b>Margin and exposure.</b> Excess liquidity is flagged below 30% of NLV and again below 15%, and net exposure bands narrow in stress.</li>
+      <li><b>Option premium budget.</b> Long premium at risk, hedges excluded, is watched at 25% of NLV, 15% in stress. Held option strategies are tracked as whole combinations.</li>
+      <li><b>Cash sweep.</b> Plans same-currency government bills after commitments and liquidity reserves, weighing spread, fees and forgone interest. Off by default.</li>
     </ul>
   </div>
 
@@ -180,9 +180,9 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
       </div>
       <div class="lrow">
         <svg class="stair" viewBox="0 0 50 30" aria-hidden="true"><rect class="on" x="0.5" y="23.5" width="8" height="6"/><rect class="on" x="10.5" y="17.5" width="8" height="12"/><rect class="on" x="20.5" y="11.5" width="8" height="18"/><rect class="on" x="30.5" y="5.5" width="8" height="24"/></svg>
-        <p><b>Pre-authorised rules.</b> Selected protection rules can submit orders to reduce positions within your limits, after a notice period in which you can veto the order. The default is 30 minutes. The cash sweep needs a separate opt-in.</p>
-        <p class="part">Explicitly authorise each rule in Canary. Veto inside the window from Canary&rsquo;s paired app.</p>
-        <p class="dflt">Off.</p>
+        <p><b>Armed rules &amp; standing mandates.</b> Selected protection rules can reduce positions within your limits after a veto window (30 minutes by default), or a device-armed standing mandate can act on live strategy rows. The cash sweep needs a separate opt-in.</p>
+        <p class="part">Arm on a paired device; list rules in Canary. Veto inside the window from Canary&rsquo;s paired app.</p>
+        <p class="dflt">Disarmed.</p>
       </div>
     </div>
     <p class="gate"><span>The AI analyst proposes but never sends. Every order passes Canary&rsquo;s checks against your limits and leaves a receipt. Protection rules can submit orders to reduce positions; the cash sweep buys same-currency bills with eligible cash.</span></p>
@@ -215,7 +215,7 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
       <li><time>21:15</time><i class="rv"></i><b>Pre-close review</b><small>until 21:30</small></li>
       <li><time>22:15</time><i class="rv"></i><b>Wrap-up</b><small>after the close</small></li>
     </ol>
-    <p class="note">Every figure shows its source and its age. Xetra, London, Tokyo and Hong Kong follow the same clock; a&nbsp;material change starts a review in between.</p>
+    <p class="note">Every figure shows its source and its age. Xetra, London, Tokyo, Hong Kong, Singapore, ASX and mainland China follow the same clock, with overnight US session tracking and in-between reviews on material changes.</p>
   </div>
 
   <div class="away">
@@ -233,7 +233,7 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
   <div class="away">
     <h3>Around the clock</h3>
     <div class="awaygrid">
-      <p><b>On your Mac.</b> Local on an awake Mac, or through a private, encrypted link to a dedicated host.</p>
+      <p><b>On your Mac.</b> Desk, Canary and TWS run together on one Mac, or through a private encrypted link to a dedicated host. A native menu-bar watch and floating companion stay on screen.</p>
       <p><b>Notifications.</b> Local macOS alerts cover orders waiting for you, risk-policy and mode changes, and data problems. Canary’s paired app carries order alerts and vetoes.</p>
       <p><b>Rules that act.</b> Authorised protection waits through a veto window. The sweep needs separate authority; other orders wait for you.</p>
       <p><b>Stops at the broker.</b> A placed trailing stop rests at Interactive Brokers, for the day or until cancelled.</p>
@@ -248,18 +248,18 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
       <li><b>No claim of edge.</b> Results are measured, not promised; a stop can fill below its trigger.</li>
       <li><b>Not a data vendor.</b> No licensed news or consensus data.</li>
       <li><b>One person, one account.</b> No roles, no second approver, no other brokers, no Windows or Linux.</li>
-      <li><b>Single-leg options only.</b> Multi-leg and adjusted options are shown but not traded.</li>
+      <li><b>Held combinations only.</b> Held option strategies trade as one unit; no new multi-leg position opens from Desk, and adjusted options stay read-only.</li>
       <li><b>Not a money mover.</b> It places orders; it cannot withdraw or transfer funds.</li>
     </ul>
   </div>
 
   <div class="access">
     <!-- A personal project; not offered as a product or service. -->
-    <p><b>A personal project</b> by Oliver Sauer, not offered as a product or service. Canary CLI, the engine underneath, is open source.</p>
+    <p><b>A personal project</b> by Oliver Sauer, not offered as a product or service. Canary, the engine underneath, is open source.</p>
     <p class="contact">More at osauer.dev/desk<span class="sep">·</span>linkedin.com/in/osauer</p>
   </div>
 
-  <p class="legal"><span>A personal project, unaffiliated with any employer. Nothing in this sheet is investment advice. No affiliation with Interactive Brokers or OpenAI is implied.</span><span class="date">8 October 2026</span></p>
+  <p class="legal"><span>A personal project, unaffiliated with any employer. Nothing in this sheet is investment advice. No affiliation with Interactive Brokers, OpenAI or Anthropic is implied.</span><span class="date">12 December 2026</span></p>
 </section>
 
 <section class="page third">
@@ -267,39 +267,39 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
     <h2>Full features</h2>
     <div class="brand"><img src="../assets/canary-icon.png" alt="">Canary Desk</div>
   </header>
-  <p class="stand">Levels are Canary&rsquo;s defaults as of October&nbsp;2026, and you set every one.</p>
+  <p class="stand">Levels are Canary&rsquo;s defaults as of December&nbsp;2026, and you set every one.</p>
 
   <div class="features">
     <div class="fcol">
     <section>
       <h3>Market context</h3>
       <ul class="dash">
-        <li>Market regime: volatility, credit, funding, currency, dealer gamma and breadth.</li>
-        <li>Stress requires agreement across groups; missing data stays visible.</li>
+        <li>Market regime: volatility, credit, funding, currency, dealer gamma and breadth, shown open.</li>
+        <li>Market read: US session vs. yesterday, with pre-market, after-hours and overnight tracking.</li>
         <li>Ten market leaders against SPY and QQQ on price, breadth and activity.</li>
         <li>Official economic releases and earnings checks for your holdings.</li>
-        <li>A live index ribbon, the VIX term structure and session calendars for five exchanges.</li>
+        <li>Live index ribbon, VIX term structure and session calendars for eight exchanges.</li>
       </ul>
     </section>
     <section>
       <h3>Portfolio and performance</h3>
       <ul class="dash">
         <li>Net liquidation, day P&amp;L, margin headroom, cash, realised and unrealised P&amp;L.</li>
-        <li>Streaming holdings, day charts, 52-week ranges and option legs.</li>
+        <li>Holdings, held option combinations, working orders on day spans and off-hours option estimates.</li>
         <li>Time-weighted return and drawdown from broker statements, against SPY.</li>
         <li>FX: Day, WTD, MTD and YTD from statements; incomplete periods have no total.</li>
-        <li>Lending income: dated loans and net-fee history. Payout and P&amp;L linkage remain unproved.</li>
-        <li>Contribution breakdown; allocation by underlying, industry and asset class.</li>
-        <li>Reconciliation status from broker statements, and an evidence panel per position.</li>
+        <li>Edge across stocks and options, with registered forward tests and level replays.</li>
+        <li>Lending income: dated loans and net-fee history, kept separate from account P&amp;L.</li>
+        <li>Reconciliation against broker statements; gaps stay visible.</li>
       </ul>
     </section>
     <section>
-      <h3>Risk and rules</h3>
+      <h3>Risk and mandate</h3>
       <ul class="dash">
-        <li>Canary&rsquo;s risk assessment: exposure, margin, financing, option Greeks and stress findings.</li>
-        <li>A rulebook with limits you set, from issuer concentration to margin headroom.</li>
-        <li>Limits that tighten with the regime, and a sell-only state when premium or exposure runs over.</li>
-        <li>A one-word risk-policy status on every view, and a drawdown brake from your policy.</li>
+        <li>Mandate budget: max loss and volatility target by historical simulation, split across sleeves.</li>
+        <li>Decision scorecard per sleeve, with half-spread paid where a quote was kept.</li>
+        <li>Rulebook limits you set, checked every minute, tightening in stress.</li>
+        <li>Drawdown brake aligned to the mandate&rsquo;s high-water mark.</li>
       </ul>
     </section>
     <section class="sweep-detail">
@@ -311,7 +311,7 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
         <li>Commitments, liquidity needs and your buffer come first. No FX conversion.</li>
         <li>Bills mature to cash. Liquidity shortfalls can prompt sales; an early sale can lose value.</li>
         <li>Your currency order, and the estimated gain after spread, fees and forgone cash interest.</li>
-        <li>Off by default. Commissioning needs calibrated reserves and current settlement evidence.</li>
+        <li>Off by default; sits directly under Holdings when commissioned.</li>
         <li>A decision history records every plan, with its reason and any checks that need attention.</li>
       </ul>
     </section>
@@ -320,25 +320,25 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
     <section>
       <h3>Protection and orders</h3>
       <ul class="dash">
+        <li>Pre-open day plan with defaults to correct and confirm.</li>
         <li>Rule proposals: stops, loss exits, profit trails, expiry closes, trims and budget cuts.</li>
-        <li>A ranked sell plan at the premium cap, showing what each sale fixes.</li>
-        <li>One order per contract, pre-authorised under your caps and veto window or queued for the open.</li>
-        <li>Every other order confirmed by passkey, Touch ID or Apple Watch.</li>
+        <li>Held option strategies reduced, closed or added to as one combination.</li>
+        <li>Device-armed protection rules (with veto window) or standing mandates; other orders confirmed by passkey, Touch ID or Apple Watch.</li>
         <li>A receipt for every attempt and a reference for every refusal.</li>
       </ul>
     </section>
     <section>
       <h3>AI analyst and briefs</h3>
       <ul class="dash">
-        <li>Morning, pre-open and evening briefs, plus a Saturday edition.</li>
+        <li>Morning, pre-open and evening briefs, plus a Saturday edition, on OpenAI or Claude.</li>
         <li>One model writes, a second edits; a factual fallback if a run fails.</li>
         <li>Reviews on the market&rsquo;s clock, and in between when the book changes.</li>
-        <li>An analyst checked by a second model, with reasons, sources and expiry.</li>
-        <li>Official sources: Fed, BLS, BEA, ECB, SEC, Treasury and FRED; new releases get a prompt impact review.</li>
+        <li>An analyst checked by a second model, bound to frozen evidence with sources and expiry.</li>
+        <li>Official sources: Fed, BLS, BEA, ECB, SEC, Treasury and FRED, with prompt release reviews.</li>
       </ul>
     </section>
     <section>
-      <h3>Opportunities and research &middot; new</h3>
+      <h3>Opportunities and research</h3>
       <ul class="dash">
         <li>Up to 20 stocks you choose, watched for unusual volume and a price that holds or rises.</li>
         <li>A dated quote for the exact call before you set a limit. Every entry needs your confirmation.</li>
@@ -349,40 +349,40 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
       <h3>Operations</h3>
       <ul class="dash">
         <li>Automatic or manual operation, with a recorded reason whenever the mode changes.</li>
-        <li>Menu-bar companion, status monitor, data gaps and follow-ups on a daily timeline.</li>
+        <li>Native menu-bar watch, floating companion, status monitor and follow-ups on a daily timeline.</li>
         <li>A hard ceiling on model spending, and a synthetic simulation mode.</li>
       </ul>
     </section>
     </div>
   </div>
 
-  <footer class="foot"><span>Canary Desk · Product sheet · 8 October 2026</span><span>More at osauer.dev/desk<span class="sep">·</span>linkedin.com/in/osauer</span></footer>
+  <footer class="foot"><span>Canary Desk · Product sheet · 12 December 2026</span><span>More at osauer.dev/desk<span class="sep">·</span>linkedin.com/in/osauer</span></footer>
 </section>
 
 <section class="page screens">
   <header class="backhead"><h2>Inside Canary Desk.</h2><div class="brand"><img src="../assets/canary-icon.png" alt="">Canary Desk</div></header>
-  <p class="stand">Current interface · 8 October 2026 · Synthetic demonstration data</p>
+  <p class="stand">Current interface · 12 December 2026 · Synthetic demonstration data</p>
   <div class="captures">
-    <figure class="shot"><h3>Review the portfolio</h3><div class="frame"><img src="../assets/desk-overview.webp" alt="Current Desk portfolio view with synthetic holdings"></div><figcaption>Holdings and market context in one view. Figures illustrate the interface; they are not investment results.</figcaption></figure>
+    <figure class="shot"><h3>Review the portfolio</h3><div class="frame"><img src="../assets/desk-overview.webp" alt="Current Desk portfolio view with synthetic holdings"></div><figcaption>Holdings, loss room, market read, Treasury bills and cash plan in one view. Figures illustrate the interface; they are not investment results.</figcaption></figure>
     <figure class="shot"><h3>Examine a proposed decision</h3><div class="frame"><img src="../assets/desk-decisions.webp" alt="Current Desk decision review using synthetic data"></div><figcaption>Read the reason and the order terms before deciding. The AI analyst cannot send orders.</figcaption></figure>
     <div class="pair">    <section>
       <h3>Privacy and data</h3>
       <ul class="dash">
         <li>Runs on your Mac. Desk sends no telemetry or portfolio data to its maker.</li>
-        <li>OpenAI receives portfolio evidence for analysis through your API or Codex connection. Broker requests go to Interactive Brokers; market research uses external sources.</li>
+        <li>OpenAI (API or Codex) or Claude (API) receives portfolio evidence for analysis. Broker requests go to Interactive Brokers; market research uses external sources.</li>
         <li>The AI has read-only tools; the broker connection stays in Canary.</li>
       </ul>
     </section>
     <section>
       <h3>What you need</h3>
       <ul class="dash">
-        <li>A Mac that stays awake, an Interactive Brokers account with TWS or IB Gateway, Flex statements and access to OpenAI through the API or Codex.</li>
+        <li>A Mac that stays awake, an Interactive Brokers account with TWS or IB Gateway, Flex statements and OpenAI (API or Codex) or Claude (API).</li>
         <li>For Touch ID approvals, macOS 26 or later with a Secure Enclave.</li>
       </ul>
     </section>
 </div>
   </div>
-  <footer class="foot"><span>Canary Desk · Product sheet · 8 October 2026</span><span>osauer.dev/desk</span></footer>
+  <footer class="foot"><span>Canary Desk · Product sheet · 12 December 2026</span><span>osauer.dev/desk</span></footer>
 </section>
 
 </body>

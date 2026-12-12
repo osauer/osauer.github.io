@@ -175,6 +175,13 @@
   line-height: 1.5;
 }
 .canary-brief[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .canary-brief:not([hidden]) { animation: canary-brief-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes canary-brief-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
 .canary-brief .eyebrow-line { margin: 0 0 4px; color: var(--muted, #6B635C); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 .canary-brief h3 { margin: 0 0 2px; font-size: 19px; line-height: 1.2; }
 .canary-brief .when { margin: 0 0 8px; color: var(--muted, #6B635C); font-size: 13px; }

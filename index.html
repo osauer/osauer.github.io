@@ -12,14 +12,14 @@
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/theme.js?v=20261008"></script>
+  <script src="/assets/theme.js?v=20261206"></script>
   <script src="/canary/lang.js" defer></script>
-  <link rel="stylesheet" href="assets/site.css?v=20261008-footer">
+  <link rel="stylesheet" href="assets/site.css?v=20261206">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://osauer.dev/">
   <meta property="og:title" content="Oliver Sauer | Personal software projects">
   <meta property="og:description" content="Personal software projects by Oliver Sauer: Canary Desk, a private portfolio workspace, and the open-source Go projects under it, Canary and HyperServe.">
-  <meta property="og:image" content="https://osauer.dev/assets/desk-overview-social.jpg?v=20261008">
+  <meta property="og:image" content="https://osauer.dev/assets/desk-overview-social.jpg?v=20261212">
   <meta property="og:image:alt" content="Canary Desk portfolio view, using synthetic demonstration data">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -51,12 +51,12 @@
         <div class="feature-copy">
           <p class="kicker">Private workspace</p>
           <h2 id="desk-title">Canary Desk</h2>
-          <p>Review your holdings, read the morning brief and examine proposed decisions. A personal project, not offered as a product or service.</p>
+          <p>Holdings, risk budget, morning briefs and a pre-open day plan in one workspace, with an AI analyst that reads and proposes. A personal project, not offered as a product or service.</p>
           <a class="text-link" href="desk/">See Canary Desk<span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <figure class="screen">
-        <picture><source data-theme-source data-media="(max-width: 760px)" media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="assets/phone-overview-dark.webp?v=20261008" width="390" height="1080"><source media="(max-width: 760px)" srcset="assets/phone-overview.webp?v=20261008" width="390" height="1080"><source data-theme-source data-media="all" media="(prefers-color-scheme: dark)" srcset="assets/desk-overview-dark.webp?v=20261008" width="1440" height="1000"><img src="assets/desk-overview.webp?v=20261008" alt="Canary Desk portfolio view with market context, holdings and daily priorities, using a synthetic book" fetchpriority="high" width="1440" height="1000"></picture>
-        <figcaption><span>The portfolio, with market context and daily priorities.</span><span>Simulation · synthetic data</span></figcaption>
+        <picture><source data-theme-source data-media="(max-width: 760px)" media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="assets/phone-overview-dark.webp?v=20261212" width="430" height="1080"><source media="(max-width: 760px)" srcset="assets/phone-overview.webp?v=20261212" width="430" height="1080"><source data-theme-source data-media="all" media="(prefers-color-scheme: dark)" srcset="assets/desk-overview-dark.webp?v=20261212" width="1620" height="1020"><img src="assets/desk-overview.webp?v=20261212" alt="Canary Desk portfolio view with loss room, market read, holdings, Treasury bills and cash plan, using a synthetic book" fetchpriority="high" width="1620" height="1020"></picture>
+        <figcaption><span>The portfolio, with risk budget, market read and holdings.</span><span>Simulation · synthetic data</span></figcaption>
       </figure>
       </div>
     </section>
@@ -71,10 +71,15 @@
           </div>
         </div>
         <figure class="screen terminal-shot">
-          <img src="canary/screens/cli-brief.webp" width="1798" height="760" alt="Output of canary brief on a synthetic account: market state, portfolio summary and what needs attention" loading="lazy">
+          <img src="canary/screens/cli-brief.webp?v=20261212" width="1798" height="917" alt="Output of canary brief on a synthetic account: market state, portfolio summary and what needs attention" loading="lazy">
           <figcaption><span><code>canary brief</code>, the portfolio read.</span><span>Synthetic account</span></figcaption>
         </figure>
       </div>
+    </section>
+    <section class="wrap section foundation also" aria-labelledby="torok-title">
+      <div><p class="kicker">Private · Agent runtime</p><svg class="mark torok-mark" viewBox="20 12 56 78" width="40" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 40A28 28 0 0 1 75.73 43.9L73.46 60L38.32 60A7 7 0 1 0 38.32 66L72.62 66L71.66 72.84A6 6 0 0 1 65.72 78L58 78L58 84L38 84L38 78L26 78A6 6 0 0 1 20 72L20 40ZM52 40A9 9 0 1 0 70 40A9 9 0 1 0 52 40ZM20 84L76 84L76 90L20 90Z"/><circle class="eye" cx="61" cy="40" r="7.4"/><circle fill="currentColor" cx="61" cy="40" r="3"/><polygon fill="currentColor" points="32,60 32,58.2 34.4,58.84 33.5,60.4 34.6,61.5 36.16,60.6 36.8,63 35,63 34.6,64.5 36.16,65.4 34.4,67.16 33.5,65.6 32,66 32,67.8 29.6,67.16 30.5,65.6 29.4,64.5 27.84,65.4 27.2,63 29,63 29.4,61.5 27.84,60.6 29.6,58.84 30.5,60.4"/></svg><h2 id="torok-title">Torok</h2></div>
+      <p>The Go agent runtime behind Canary Desk’s morning briefs and AI analyst. Runs durable tool loops, checks answers against Go types and resumes after restarts.</p>
+      <div class="link-stack"><a class="text-link" href="torok/">See Torok<span class="arrow" aria-hidden="true">→</span></a></div>
     </section>
     <section class="wrap section foundation also" aria-labelledby="hyperserve-title">
       <div><p class="kicker">Also open source</p><h2 id="hyperserve-title">HyperServe</h2></div>

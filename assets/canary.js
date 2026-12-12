@@ -600,13 +600,13 @@ const ICONS = {
 
 const BRIEF = {
   title: "Europe morning brief",
-  when: "Friday 2 October · 07:00 CEST",
+  when: "Friday 11 December · 07:00 CET",
   sections: [
-    ["Markets", "blue", "S&P 500 5,542.60, +0.42% on the session. Nasdaq 100 +0.58%, Russell 2000 −0.45%. VIX 18.42, −1.34%. Regime as recorded by Canary: {watch}, volatility easing."],
-    ["Book", "ink", "Net liquidation 250,000 USD; day P&L +991 USD, +0.39% of NLV. Five stock positions, three option legs. Margin headroom 68% of NLV."],
-    ["Risk", "amber", "DDD at 27.1% of NLV exceeds the 25% cap. CCC and NVDA 16 Oct puts are 21 sessions from expiry; the runway floor is 30. Risk policy: {new risk allowed}."],
-    ["Calendar", "slate", "US equities 15:30–22:00 CEST. Pre-open review due 14:30, pre-close 21:15. No approved impactful events today."],
-    ["Needs you", "orange", "One reduction proposal awaits authorisation: sell 2 CCC 16 Oct 26 145 puts, theta hygiene. Nothing else is queued."],
+    ["Markets", "blue", "S&P 500 5,542.60, +0.42% on the session. Nasdaq Composite +0.58%, Dow Jones +0.31%. VIX 18.42, −1.34%. Regime as recorded by Canary: {watch}, volatility easing."],
+    ["Book", "ink", "Net liquidation 250,000 USD; day P&L +991 USD, +0.39% of NLV. Stocks, AMD puts, option hedges and short-dated bills. Margin headroom 22% of NLV."],
+    ["Risk", "amber", "MSFT at 27.1% of NLV exceeds the 25% cap. AMD and NVDA 24 Dec options are 13 days from expiry; the runway floor is 30. Risk policy: {reduce exposure only}."],
+    ["Calendar", "slate", "US equities 15:30–22:00 CET. Pre-open review due 14:30, pre-close 21:15. No scheduled market-moving releases today."],
+    ["Needs you", "orange", "One reduction proposal awaits confirmation: close 2 AMD 24 Dec 26 145 puts, expiry runway. Nothing else is queued."],
   ],
 };
 // Figures and states in the brief get their colour: gains green, losses red, states as pills.
@@ -626,15 +626,15 @@ function briefLine(text) {
 // One day on the desk, as sights the companion reacts to.
 const DAY = [
   // Seconds into the visit; a visitor sees the first reaction within ten.
-  { at: 0, mood: "calm", waiting: [["status", "Quiet book · next review 14:30 CEST"]] },
+  { at: 0, mood: "calm", waiting: [["status", "Quiet book · next review 14:30 CET"]] },
   { at: 6, mood: "calm", brief: "europe-morning", title: "Europe morning brief is in", waiting: [["brief", "Positions, risk, calendar: what changed overnight"], ["status", "Book +0.39% since the close · risk: watch"]] },
   { at: 18, mood: "busy", step: "calendar", waiting: [["step", "Pre-open review: reading the calendar"]] },
   { at: 23, mood: "busy", step: "exposure", waiting: [["step", "Pre-open review: checking exposure and margin"]] },
   { at: 28, mood: "busy", step: "draft", waiting: [["step", "Pre-open review: drafting, second reviewer next"]] },
-  { at: 36, mood: "approval", approvals: 1, waiting: [["order", "Sell 2 CCC 16 Oct 26 145 puts · theta hygiene"], ["status", "Confirm on the companion, or let it expire"]] },
-  { at: 54, mood: "waiting", approvals: 1, decisions: 1, waiting: [["question", "Keep the NVDA 145 put through expiry?"], ["order", "Sell 2 CCC 16 Oct 26 145 puts · theta hygiene"]] },
-  { at: 70, mood: "alert", waiting: [["issue", "DDD at 27.1% of NLV exceeds the 25% cap"], ["status", "Reduce-only advice drafted by rule, waiting for you"]] },
-  { at: 84, mood: "calm", waiting: [["status", "Calm · pre-close review at 21:15 CEST"]] },
+  { at: 36, mood: "approval", approvals: 1, waiting: [["order", "Close 2 AMD 24 Dec 26 145 puts · expiry runway"], ["status", "Confirm on the companion, or let it expire"]] },
+  { at: 54, mood: "waiting", approvals: 1, decisions: 1, waiting: [["question", "Keep the NVDA 145 put through expiry?"], ["order", "Close 2 AMD 24 Dec 26 145 puts · expiry runway"]] },
+  { at: 70, mood: "alert", waiting: [["issue", "MSFT at 27.1% of NLV exceeds the 25% cap"], ["status", "Reduce-only advice drafted by rule, waiting for you"]] },
+  { at: 84, mood: "calm", waiting: [["status", "Calm · pre-close review at 21:15 CET"]] },
   { at: 112, mood: "resting", waiting: [["status", "Paused for the night · Europe brief at 07:00"]] },
   { at: 132, mood: "calm", waiting: [["status", "Good morning · watching the book"]] },
 ];
@@ -805,11 +805,16 @@ class Companion {
     const card = html("aside", "canary-brief " + name);
     card.setAttribute("aria-label", label);
     const close = html("button", "close", "×"); close.type = "button"; close.setAttribute("aria-label", "Close");
-    const dismiss = () => { if (card.hidden) return; card.hidden = true; card.opener?.focus(); };
-    close.addEventListener("click", dismiss);
+    const dismiss = (restoreFocus = true) => { if (card.hidden) return; card.hidden = true; if (restoreFocus) card.opener?.focus(); };
+    close.addEventListener("click", () => dismiss(true));
     card.append(close);
     document.body.append(card);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") dismiss(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") dismiss(true); });
+    document.addEventListener("pointerdown", (e) => {
+      if (card.hidden) return;
+      if (card.contains(e.target) || this.root.contains(e.target)) return;
+      dismiss(false);
+    });
     return card;
   }
   openBrief() {

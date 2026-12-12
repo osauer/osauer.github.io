@@ -49,6 +49,44 @@
     }
     apply();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", connectControls);
-  else connectControls();
+  function connectCopyButtons() {
+    if (!navigator.clipboard?.writeText) return;
+    for (const pre of document.querySelectorAll(".terminal pre, .doc pre, pre.copyable, .code-block pre")) {
+      const host = pre.closest(".terminal, .code-block") || pre;
+      if (host.querySelector(".copy-code-btn")) continue;
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-code-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy code to clipboard");
+      let resetTimer;
+      btn.addEventListener("click", async () => {
+        const raw = (pre.innerText || pre.textContent || "").trim();
+        const text = raw.split("\n").map(line => line.replace(/^\$\s+/, "")).join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied";
+          btn.dataset.copied = "true";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.textContent = "Copy";
+            delete btn.dataset.copied;
+          }, 1800);
+        } catch {
+          btn.textContent = "Copy failed";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+        }
+      });
+      host.append(btn);
+    }
+  }
+
+  function connectAll() {
+    connectControls();
+    connectCopyButtons();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", connectAll);
+  else connectAll();
 })();
