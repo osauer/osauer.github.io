@@ -3,7 +3,14 @@
 ## Open-source software (MIT licensed)
 
 ### 1. Canary — Interactive Brokers (IBKR) MCP Server, Risk-Desk CLI & Go TWS API
-- **What it does:** Local daemon, MCP server (`canary mcp`), JSON CLI (`canary`), paired app (`canary app`) and clean-room Go TWS wire-protocol library (`github.com/osauer/canary/v3/pkg/ibkr`, plus loopback simulator `pkg/ibkr/twssim`) for an Interactive Brokers account running IB Gateway or Trader Workstation (TWS), with experimental read-only support for moomoo and Futu via OpenD. Covers portfolio positions and underlying exposure, a 20-rule risk checklist, whole-book risk budget, market regime and S&P 500 breadth, IBKR Activity Flex statement reconciliation, multi-currency FX attribution, stock-lending fees, borrowing/FINRA short-interest screens and Edge post-trade markout reviews.
+Local Go daemon, stdio MCP server (`canary mcp`), JSON CLI (`canary`), paired app and clean-room Go TWS wire-protocol client (`pkg/ibkr`) for an Interactive Brokers account running IB Gateway or TWS.
+
+- **Capabilities:**
+  - Portfolio positions, underlying exposure, 20-rule risk checks and a whole-book historical-simulation risk budget.
+  - Eight-row market regime monitor, S&P 500 constituent breadth and intraday US session reads.
+  - IBKR Activity Flex statement reconciliation, multi-currency FX attribution, stock-lending fees and Edge post-trade markout reviews.
+  - Indicative borrowing-rate and FINRA short-interest screens, plus experimental read-only OpenD support for moomoo and Futu.
+  - Clean-room Go TWS socket library (`github.com/osauer/canary/v3/pkg/ibkr`) and loopback TWS simulator (`pkg/ibkr/twssim`).
 - **How to install:**
   - Claude Desktop on macOS (one-click MCP Bundle): https://github.com/osauer/canary/releases/latest/download/canary.mcpb
   - CLI and stdio MCP binary (macOS & Linux, signed checksum verification): `curl -fsSL https://raw.githubusercontent.com/osauer/canary/main/install.sh | sh`
