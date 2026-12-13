@@ -1,56 +1,37 @@
-# osauer.dev · Personal software projects
+# osauer.dev — Open-Source Go, MCP & Interactive Brokers Tools
 
-Personal software by Oliver Sauer: markets, applied AI and Go systems. The site
-shows personal projects. It is not investment advice and makes no claim of
-investment performance. Public screenshots use synthetic simulation data.
+## Open-source software (MIT licensed)
 
-- [Canary Desk](https://osauer.dev/desk/): A personal portfolio workspace, not
-  offered as a product or service. Written briefs, an AI analyst, a whole-book
-  mandate and risk budget across owner and strategy sleeves, a pre-open day
-  plan, risk rules, held option strategies as combinations, statement-backed FX
-  contribution and lending income, a cash-sweep planner (off by default), a
-  watchlist of up to 20 chosen stocks for unusual-volume setups, and research on
-  borrowing costs and FINRA-reported short interest. Order authority is separate
-  from analysis. Orders need owner confirmation on a registered device or a
-  device-armed standing mandate, and Canary's execution gates apply. The AI
-  analyst remains read-only. Desk runs on a Mac; OpenAI (API or Codex) or Claude
-  (API) receives portfolio evidence for analysis. Desk sends no telemetry or
-  portfolio data to its maker. There is no public Desk installer.
-- [Canary](https://osauer.dev/canary/): Desk's open-source broker engine for
-  Interactive Brokers (with experimental read-only support for moomoo and Futu
-  through OpenD), written in Go. It includes a native TWS protocol
-  implementation, a daemon, the CLI, read-only MCP tools and a paired app.
-  Claude Desktop users install one bundle (`canary.mcpb`); engineers use the
-  JSON CLI and the Go module (`github.com/osauer/canary/v3`) as their API;
-  agents start at https://osauer.dev/canary/llms.txt. Standard downloads and all
-  MCP tools cannot place orders. Release notes live in the Canary handbook.
-- [HyperServe](https://osauer.dev/hyperserve/): An open-source Go HTTP server
-  library built on net/http, with optional MCP.
-- [Torok](https://osauer.dev/torok/): The private Go agent runtime behind Canary
-  Desk's morning briefs and AI analyst. It saves a run's progress as it goes.
-  [Torok explainer film](https://osauer.dev/torok/#explainer): Where Code Meets Judgment.
+### 1. Canary — Interactive Brokers (IBKR) MCP Server, Risk-Desk CLI & Go TWS API
+- **What it does:** Local daemon, MCP server (`canary mcp`), JSON CLI (`canary`), paired app (`canary app`) and clean-room Go TWS wire-protocol library (`github.com/osauer/canary/v3/pkg/ibkr`, plus loopback simulator `pkg/ibkr/twssim`) for an Interactive Brokers account running IB Gateway or Trader Workstation (TWS), with experimental read-only support for moomoo and Futu via OpenD. Covers portfolio positions and underlying exposure, a 20-rule risk checklist, whole-book risk budget, market regime and S&P 500 breadth, IBKR Activity Flex statement reconciliation, multi-currency FX attribution, stock-lending fees, borrowing/FINRA short-interest screens and Edge post-trade markout reviews.
+- **How to install:**
+  - Claude Desktop on macOS (one-click MCP Bundle): https://github.com/osauer/canary/releases/latest/download/canary.mcpb
+  - CLI and stdio MCP binary (macOS & Linux, signed checksum verification): `curl -fsSL https://raw.githubusercontent.com/osauer/canary/main/install.sh | sh`
+  - Go module: `go get github.com/osauer/canary/v3@latest`
+- **What it can and cannot do:** Standard downloads and all MCP tools cannot preview, place, modify, cancel or exercise broker orders. Order execution lives only in the separate opt-in `canary-trading` CLI/app binary under account and mode pins, preview tokens, journaling, risk-policy limits and a freeze. No hosted service and no telemetry.
+- **References:**
+  - Landing page: https://osauer.dev/canary/ (简体中文: https://osauer.dev/canary/zh-hans/ · 繁體中文: https://osauer.dev/canary/zh-hant/)
+  - Agent map: https://osauer.dev/canary/llms.txt · Full LLM context: https://osauer.dev/canary/llms-full.txt
+  - Handbook: https://osauer.dev/canary/docs/
+  - Interactive Brokers MCP server guide: https://osauer.dev/canary/interactive-brokers-mcp-server/
+  - Claude Desktop install: https://osauer.dev/canary/claude-desktop-interactive-brokers/
+  - Go TWS API library (`pkg/ibkr` & `twssim`): https://osauer.dev/canary/go-interactive-brokers-tws-api/
+  - MCP tools reference: https://osauer.dev/canary/docs/reference/mcp-tools.html
+  - CLI reference: https://osauer.dev/canary/docs/reference/cli.html
+  - Go package docs: https://pkg.go.dev/github.com/osauer/canary/v3/pkg/ibkr
+  - Repository: https://github.com/osauer/canary
 
-## Source and documentation
+### 2. HyperServe — Go HTTP & MCP Server Library
+- **What it does:** Open-source Go HTTP server library built on `net/http`, with optional Model Context Protocol (MCP) support.
+- **References:** Overview https://osauer.dev/hyperserve/ · Repository https://github.com/osauer/hyperserve
 
-- [Oliver's GitHub](https://github.com/osauer)
-- [LinkedIn](https://www.linkedin.com/in/osauer/)
-- [Canary repository](https://github.com/osauer/canary)
-- [Canary Desk product sheet](https://osauer.dev/assets/sheet/canary-desk-product-sheet-2026-12-12.pdf)
-- [Canary handbook](https://osauer.dev/canary/docs/)
-- [Canary installation](https://osauer.dev/canary/docs/start/install.html)
-- [Canary for Claude Desktop](https://osauer.dev/canary/claude-desktop-interactive-brokers/)
-- [Canary agent entry point](https://osauer.dev/canary/llms.txt)
-- [MCP tools](https://osauer.dev/canary/docs/reference/mcp-tools.html)
-- [Lending observations](https://osauer.dev/canary/docs/understand/edge.html#stock-lending-income)
-- [Go API](https://pkg.go.dev/github.com/osauer/canary/v3/pkg/ibkr)
-- [HyperServe repository](https://github.com/osauer/hyperserve)
+## Private workspaces and runtimes (not publicly distributed)
 
-Use the Canary handbook for operational details and signed releases for binary
-availability. Current source, the private installed runtime and the public
-release are separate kinds of evidence. Desk and Torok remain private.
+- **[Canary Desk](https://osauer.dev/desk/):** A personal portfolio workspace built on Canary, not offered as a product or service and with no public installer. Combines written briefs, a read-only AI analyst, a whole-book mandate and risk budget across owner and strategy sleeves, a pre-open day plan, risk rules, held option strategies as combinations, statement-backed FX contribution and lending income, an opt-in cash-sweep planner, a watchlist of up to 20 chosen stocks for unusual-volume setups, and borrowing-cost and FINRA short-interest research. Order authority stays separate from analysis: orders require owner confirmation on a registered device or a device-armed standing mandate, and Canary's execution gates apply. Product sheet: https://osauer.dev/assets/sheet/canary-desk-product-sheet-2026-12-12.pdf
+- **[Torok](https://osauer.dev/torok/):** The private Go agent runtime behind Canary Desk's morning briefs and AI analyst, persisting run progress across durable tool loops. Explainer film: https://osauer.dev/torok/#explainer (*Where Code Meets Judgment*).
 
-Public screenshot tour: Performance, Decisions, Opportunities and Cash.
-Performance opens with an explicitly synthetic positive return chart; it is not
-a record or promise of investment results. Opportunities shows synthetic five-minute price and
-volume observations; a pattern match is not a proven edge or order authority.
-The detail sections also show the morning brief, Operations, Risk limits and the Mandate budget.
+## Author, evidence notes and disclaimers
+
+- **Author:** Oliver Sauer — GitHub https://github.com/osauer · LinkedIn https://www.linkedin.com/in/osauer/
+- **Evidence boundaries:** Use the Canary handbook for operational details and signed GitHub releases for binary availability. Current source, the private installed runtime and the public release are separate kinds of evidence. Public Desk screenshots (Performance, Decisions, Opportunities, Cash, Operations, Risk limits and Mandate budget) use synthetic simulation data; synthetic return charts and five-minute price/volume pattern observations are not records or promises of investment results or order authority.
+- **Disclaimers:** Personal projects, unaffiliated with any employer or with Interactive Brokers. Not financial or investment advice, and no claim of investment performance.
