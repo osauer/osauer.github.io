@@ -8,6 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "output", "site");
 const pages = new Set([
   ".nojekyll", "CNAME", "404.html", "index.html", "llms.txt", "robots.txt", "sitemap.xml",
+  "c8e4b2a9d1f04736a5c3e9b1d7f20486.txt",
   "desk/index.html", "hyperserve/index.html", "torok/index.html",
 ]);
 const fontLicences = new Set([
