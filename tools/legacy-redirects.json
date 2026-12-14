@@ -7,7 +7,7 @@
     "/ibkr/canary-remote/": "/canary/canary-remote/",
     "/ibkr/claude-desktop-interactive-brokers/": "/canary/claude-desktop-interactive-brokers/",
     "/ibkr/concepts.html": "/canary/docs/understand/concepts.html",
-    "/ibkr/connect-claude-to-ibkr/": "/canary/#install",
+    "/ibkr/connect-claude-to-ibkr/": "/canary/connect-claude-to-ibkr/",
     "/ibkr/database.html": "/canary/docs/internals/storage.html",
     "/ibkr/design/gamma-zero-cache-persistence.html": "/canary/docs/internals/gamma-cache.html",
     "/ibkr/docs/": "/canary/docs/",
