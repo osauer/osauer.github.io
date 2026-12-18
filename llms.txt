@@ -30,7 +30,7 @@ Local Go daemon, stdio MCP server (`canary mcp`), JSON CLI (`canary`), paired ap
 
 ### 2. HyperServe — Go HTTP & MCP Server Library
 - **What it does:** Open-source Go HTTP server library built on `net/http`, with optional Model Context Protocol (MCP) support.
-- **References:** Overview https://osauer.dev/hyperserve/ · Repository https://github.com/osauer/hyperserve
+- **References:** Overview https://osauer.dev/hyperserve/ · Design write-up https://oliver-sauer.com/blog/why-this-site-runs-on-hyperserve/ · Repository https://github.com/osauer/hyperserve
 
 ## Private workspaces and runtimes (not publicly distributed)
 
@@ -39,6 +39,6 @@ Local Go daemon, stdio MCP server (`canary mcp`), JSON CLI (`canary`), paired ap
 
 ## Author, evidence notes and disclaimers
 
-- **Author:** Oliver Sauer — GitHub https://github.com/osauer · LinkedIn https://www.linkedin.com/in/osauer/
+- **Author:** Oliver Sauer — https://oliver-sauer.com/ · GitHub https://github.com/osauer · LinkedIn https://www.linkedin.com/in/osauer/
 - **Evidence boundaries:** Use the Canary handbook for operational details and signed GitHub releases for binary availability. Current source, the private installed runtime and the public release are separate kinds of evidence. Public Desk screenshots (Performance, Decisions, Opportunities, Cash, Operations, Risk limits and Mandate budget) use synthetic simulation data; synthetic return charts and five-minute price/volume pattern observations are not records or promises of investment results or order authority.
 - **Disclaimers:** Personal projects, unaffiliated with any employer or with Interactive Brokers. Not financial or investment advice, and no claim of investment performance.
